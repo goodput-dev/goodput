@@ -6,7 +6,7 @@ use serde_json::Value;
 /// A borderless table with upper-case headers, sized to the terminal.
 pub fn table(headers: &[&str]) -> Table {
     let mut t = Table::new();
-    t.load_preset(presets::NOTHING)
+    t.load_style(presets::NOTHING)
         .set_content_arrangement(ContentArrangement::Dynamic)
         .set_header(headers.iter().map(|h| Cell::new(h.to_uppercase())));
     t
@@ -24,7 +24,7 @@ pub fn align_right(t: &mut Table, cols: &[usize]) {
 /// A two-column key/value table.
 pub fn kv(rows: &[(&str, String)]) -> Table {
     let mut t = Table::new();
-    t.load_preset(presets::NOTHING)
+    t.load_style(presets::NOTHING)
         .set_content_arrangement(ContentArrangement::Dynamic);
     for (k, v) in rows {
         t.add_row(vec![Cell::new(k), Cell::new(v)]);
